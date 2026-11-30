@@ -3,9 +3,15 @@
 This repository provides signed distance field typefaces for NiiVue. There are [several approaches to render text in WebGL](https://stackoverflow.com/questions/25956272/better-quality-text-in-webgl) as described [here](https://css-tricks.com/techniques-for-rendering-text-with-webgl/). NiiVue uses
 [multi-channel signed distance fields](https://github.com/Chlumsky/msdfgen), read from the JSON and PNG atlases that [msdf-atlas-gen](https://github.com/Chlumsky/msdf-atlas-gen) writes. To use another typeface, build its atlas as below and load the JSON and PNG pair.
 
-## Building the atlases in fonts/
+## Atlases
 
-The atlases in `fonts/` are built with msdf-atlas-gen 1.4 using the same settings
+`fonts/` holds the original atlases (distance range 2), unchanged so released NiiVue
+versions that load them keep working. `fonts/v2/` holds the same typefaces rebuilt as
+below, with the unit symbols added. Each folder has a `manifest.json`.
+
+## Building the atlases in fonts/v2/
+
+The atlases in `fonts/v2/` are built with msdf-atlas-gen 1.4 using the same settings
 as the font bundled with `@niivue/uikit` (niivue/mono #901). The distance range
 reaches 0.2 em either side of each glyph edge, so that renderer can draw a text
 outline as one grown copy of each glyph instead of eight offset copies whenever
@@ -42,7 +48,7 @@ d7598e12c5dbef095ff8272cfc55da0250bd07fbdecbac8a530b9b277872a134  Roboto[wdth,wg
 a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da  NotoSansSC[wght].ttf
 ```
 
-These atlases pad each glyph by 0.2 em. A renderer that sizes text from `planeBounds` should trim that padding (see `parseFont` in `@niivue/uikit`); older NiiVue releases measure it as text height and draw labels too tall.
+These atlases pad each glyph by 0.2 em. A renderer that sizes text from `planeBounds` should trim that padding (see `parseFont` in `@niivue/uikit`). Older NiiVue releases do not, and draw labels too tall with them: use `fonts/` there.
 
 ## Usage
 
