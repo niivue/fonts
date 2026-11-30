@@ -24,12 +24,25 @@ msdf-atlas-gen ignores variable-font axis settings and uses the default instance
 
 | Atlas | Source | Version |
 |-------|--------|---------|
-| Ubuntu | [Ubuntu Medium](https://github.com/google/fonts/tree/main/ufl/ubuntu) | 0.83 |
-| UbuntuBold | Ubuntu Bold | 0.83 |
-| Garamond | [EB Garamond Medium](https://github.com/octaviopardo/EBGaramond12) | 1.002 |
-| GaramondBold | EB Garamond Bold | 1.002 |
-| Roboto-Regular | [Roboto](https://github.com/google/fonts/tree/main/ofl/roboto), `wght=400` | 3.015 |
-| Poem | [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc), `wght=400` | 2.004 |
+| Ubuntu | [Ubuntu-Medium.ttf](https://github.com/google/fonts/blob/bed55e0de5cfa8f5fb94f9a1f49409b5ec504469/ufl/ubuntu/Ubuntu-Medium.ttf) | 0.83 |
+| UbuntuBold | [Ubuntu-Bold.ttf](https://github.com/google/fonts/blob/bed55e0de5cfa8f5fb94f9a1f49409b5ec504469/ufl/ubuntu/Ubuntu-Bold.ttf) | 0.83 |
+| Garamond | [EBGaramond-Medium.ttf](https://github.com/octaviopardo/EBGaramond12/blob/106a4a6d377987459ae5e68673a4570f13b957fb/fonts/ttf/EBGaramond-Medium.ttf) | 1.002 |
+| GaramondBold | [EBGaramond-Bold.ttf](https://github.com/octaviopardo/EBGaramond12/blob/106a4a6d377987459ae5e68673a4570f13b957fb/fonts/ttf/EBGaramond-Bold.ttf) | 1.002 |
+| Roboto-Regular | [Roboto[wdth,wght].ttf](https://github.com/google/fonts/blob/1c627bfa375fc51cf86fabeca4f6e08a95f0aa5c/ofl/roboto/Roboto%5Bwdth%2Cwght%5D.ttf), `wght=400` | 3.015 |
+| Poem | [NotoSansSC[wght].ttf](https://github.com/google/fonts/blob/a85815a42757630ce188fdad368c2dfc444d4773/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf), `wght=400` | 2.004 |
+
+SHA-256 of the source files (instances made from them with fontTools 4.61.1 differ in bytes from run to run, but give the same atlases):
+
+```
+3cd952b8b52581e48a8fa95b31c8829c2baa41b635042a69587d57f98092961e  Ubuntu-Medium.ttf
+679b5c1e09cab3156bb8ef529735f9382bf31ca7ac737382ab959297f8d82ad4  Ubuntu-Bold.ttf
+57f9e2a5881ac1a3a7bf02935ceb604ba0ca21961fb161d7a535bae4f74a52b1  EBGaramond-Medium.ttf
+0cfed122e51e3fd44ccedaef7637efed6d5bdc4ad89a6117d70241510309a186  EBGaramond-Bold.ttf
+d7598e12c5dbef095ff8272cfc55da0250bd07fbdecbac8a530b9b277872a134  Roboto[wdth,wght].ttf
+a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da  NotoSansSC[wght].ttf
+```
+
+These atlases pad each glyph by 0.2 em. A renderer that sizes text from `planeBounds` should trim that padding (see `parseFont` in `@niivue/uikit`); older NiiVue releases measure it as text height and draw labels too tall.
 
 ## Usage
 
