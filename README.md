@@ -15,8 +15,8 @@ The atlases in `fonts/v2/` are built with msdf-atlas-gen 1.4 using the same sett
 as the font bundled with `@niivue/uikit` (niivue/mono #901). The distance range
 reaches 0.2 em either side of each glyph edge, so that renderer can draw a text
 outline as one grown copy of each glyph instead of eight offset copies whenever
-the outline fits inside the range: with the default 1.5 px outline, text from
-about 12 px up. Smaller text, or a wider outline, still uses eight copies.
+the outline fits inside the range: text from about 12.5 px up with the 2 px
+ruler and crosshair outline, 7.5 px up with the 1 px widget outline. Smaller text, or a wider outline, still uses eight copies.
 
 ```
 msdf-atlas-gen -font <font.ttf> -charset charset.txt -type msdf -emrange 0.4 \
@@ -26,7 +26,7 @@ zopflipng -y --iterations=15 --filters=01234mepb raw.png <Name>.png
 ```
 
 `charset.txt` is printable ASCII plus `°±²³µμ`; Poem uses `charset-poem.txt`, which adds `天地玄黄麻雀虽小`.
-msdf-atlas-gen ignores variable-font axis settings and uses the default instance, so first make a static instance with fontTools: `fonttools varLib.instancer -o Font-Regular.ttf Font[wght].ttf wght=400` (Roboto also needs `wdth=100`).
+msdf-atlas-gen ignores variable-font axis settings and uses the default instance, so first make a static instance with fontTools: `fonttools varLib.instancer -o Font-Regular.ttf 'Font[wght].ttf' wght=400` (Roboto also needs `wdth=100`).
 
 | Atlas | Source | Version |
 |-------|--------|---------|
